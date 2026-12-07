@@ -1,7 +1,7 @@
 <settings
     timing=30
     timeout=1.5
-    popup_type="normal"
+    popup_type="window"
     popup_location="center"
     popup_background="#000000"
     exit_message="Press any key to close."
@@ -9,7 +9,7 @@
 
 <p style="highlight">Time to move, dude.</p>
 
-<p pause=1>
+<p pause=1 speed="fast">
     Get some posture reversals and wrist exercises in. It might be time to stand up, too.
     Also, have you done your PT yet today? Here's your list:
 </p>
@@ -22,7 +22,7 @@
     <li>Seated chin tucks against wall . (3 x 10)</li>
 </list>
 
-<p pause=1 style="highlight">Ready? Un-shrimp and move around a little while this loads.</p>
+<p pause=1 style="highlight" speed="fast">Ready? Un-shrimp and move around a little while this loads.</p>
 
 <bar time=20></bar>
 
