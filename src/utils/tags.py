@@ -1,10 +1,10 @@
-from typing import Literal
+from typing import Any, Literal
 
 class Tag():
     """Base class for all tags."""
 
     def __init__(self):
-        # Set defaults if possible
+        # Set defaults where possible
         self.content: str
         
         self.style: str = "normal"
@@ -18,26 +18,54 @@ class Tag():
 
         return
 
-    def feedit(self, tag: str) -> None:
-        ...
+    def feedit(self, tag_dict: dict[str, Any]) -> None:
+        """Set class attributes from values in dictionary."""
+
+        # Load dictionary values into class attributes if they exist
+        attrs = self.__dict__.keys()
+        for attr, val in tag_dict.items():
+            if attr in attrs: setattr(self, attr, val)
+
+        return
 
     def sendit(self) -> None:
-        ...
+        pass
 
     def checkit(self) -> list[str]:
         ...
 
 
+class Settings(Tag):
+    """Class for settings tags."""
+
+    TAG = "settings"
+
+    def __init__(self, tag_dict: dict[str, Any]):
+        self.timing: float
+        self.timeout: float
+        self.popup_type: Literal["window","reminder"]
+        self.popup_location: Literal["center","upper-left","upper-right","lower-left","lower-right"]
+        self.popup_background: str = "#000000"
+        self.exit_message: str = "Press any key to close."
+
+        self.feedit(tag_dict)
+
+        if not self.popup_location:
+            self.popup_location = "center" if self.popup_type == "window" else "lower-right"
+
+
 class Paragraph(Tag):
     """Class for paragraph tags."""
 
-    def __init__(self, tag: str):
+    TAG = "p"
+
+    def __init__(self, tag_dict: dict[str, Any]):
         super().__init__()
 
         self.style: Literal["normal","highlight"] = "normal"
         self.highlight_color: str = "#f9f1a5"
 
-        self.feedit(tag)
+        self.feedit(tag_dict)
 
         return
 
@@ -48,22 +76,20 @@ class Paragraph(Tag):
 class ShrimpList(Tag):
     """Class for list tags."""
 
-    def __init__(self, tag: str):
+    TAG = "list"
+
+    def __init__(self, tag_dict: dict[str, Any]):
         super().__init__()
 
-        self.list_items: list[str]
+        self.list_items: list[str] = []
 
         self.style: Literal["ordered","uordered"] = "unordered"
         self.bullet_char: str = "-"
         self.item_delay: int = 0.25
 
-        self.feedit(tag)
+        self.feedit(tag_dict)
 
         return
-
-    def feedit(self, tag):
-        super().feedit(tag)
-        ...
 
     def sendit(self):
         ...
@@ -72,7 +98,9 @@ class ShrimpList(Tag):
 class Bar(Tag):
     """Class for progress bar tags."""
 
-    def __init__(self, tag: str):
+    TAG = "bar"
+
+    def __init__(self, tag_dict: dict[str, Any]):
         super().__init__()
 
         self.time: int = 20
@@ -80,7 +108,7 @@ class Bar(Tag):
         self.template: str = "|-|"
         self.progress_char: str = "^"
 
-        self.feedit(tag)
+        self.feedit(tag_dict)
 
         return
 

@@ -5,7 +5,7 @@
     popup_location="center"
     popup_background="#000000"
     exit_message="Press any key to close."
-></settings>
+/>
 
 <p style="highlight">Time to move, dude.</p>
 
@@ -24,6 +24,6 @@
 
 <p pause=1 style="highlight" speed="fast">Ready? Un-shrimp and move around a little while this loads.</p>
 
-<bar time=20></bar>
+<bar time=20/>
 
 <p pause=0.5 style="highlight">Alright, now you can continue. Take care of yourself.</p>
