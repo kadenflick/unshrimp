@@ -3,7 +3,7 @@ from typing import Any
 
 from utils.tags import Settings, Paragraph, ShrimpList, Bar
 
-class ShrimpParser(HTMLParser):
+class ShrimpScript(HTMLParser):
     """Parse .shrimp files into useful objects."""
 
     def __init__(self, *, convert_charrefs = True, scripting = False):
@@ -43,10 +43,13 @@ class ShrimpParser(HTMLParser):
         """Handle data from a tag."""
 
         # Set content attribute for the current tag
-        if self._current_tag.TAG == "list":
-            self._current_tag.list_items.append(data)
-        else:
-            self._current_tag.content = data
+        if not self._bad_tag:
+            match self._current_tag.TAG:
+                case "list":
+                    self._current_tag.list_items.append(data)
+                case _:
+                    self._current_tag.content = data
+
         return
 
     def handle_endtag(self, tag: str) -> None:

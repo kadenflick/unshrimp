@@ -2,9 +2,6 @@
     timing=30
     timeout=1.5
     popup_type="window"
-    popup_location="center"
-    popup_background="#000000"
-    exit_message="Press any key to close."
 />
 
 <p style="highlight">Time to move, dude.</p>
