@@ -1,7 +1,26 @@
 from typing import Any, Literal
+from dataclasses import dataclass, field
+
+@dataclass
+class Settings():
+    """Class for settings tags."""
+
+    TAG = "settings"
+
+    timing: float
+    timeout: float
+    popup_type: Literal["window","reminder"] = "window"
+    popup_location: Literal["center","upper-left","upper-right","lower-left","lower-right","default"] = "default"
+    popup_background: str = "#000000"
+    exit_message: str = "Press any key to close."
+
+    def __post_init__(self):
+        if self.popup_location == "default":
+            self.popup_location = "center" if self.popup_type == "window" else "lower-right"
+
 
 class Tag():
-    """Base class for all tags."""
+    """Base class for all tags except settings."""
 
     def __init__(self):
         # Set defaults where possible
@@ -33,25 +52,6 @@ class Tag():
 
     def checkit(self) -> list[str]:
         ...
-
-
-class Settings(Tag):
-    """Class for settings tags."""
-
-    TAG = "settings"
-
-    def __init__(self, tag_dict: dict[str, Any]):
-        self.timing: float
-        self.timeout: float
-        self.popup_type: Literal["window","reminder"]
-        self.popup_location: Literal["center","upper-left","upper-right","lower-left","lower-right"]
-        self.popup_background: str = "#000000"
-        self.exit_message: str = "Press any key to close."
-
-        self.feedit(tag_dict)
-
-        if not self.popup_location:
-            self.popup_location = "center" if self.popup_type == "window" else "lower-right"
 
 
 class Paragraph(Tag):

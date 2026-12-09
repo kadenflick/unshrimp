@@ -6,8 +6,8 @@ from utils.tags import Settings, Paragraph, ShrimpList, Bar
 class ShrimpScript(HTMLParser):
     """Parse .shrimp files into useful objects."""
 
-    def __init__(self, *, convert_charrefs = True, scripting = False):
-        super().__init__(convert_charrefs=convert_charrefs, scripting=scripting)
+    def __init__(self):
+        super().__init__()
 
         self.settings: Settings
         self.tags: list[Paragraph|ShrimpList|Bar] = []

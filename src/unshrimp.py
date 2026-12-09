@@ -4,7 +4,7 @@ from typing import Any
 
 from utils.shrimpscript import ShrimpScript
 
-CONFIG_PATH = "config/settings.json"
+CONFIG_PATH = r"src\config\settings.json"
 
 def load_config(path: os.PathLike = CONFIG_PATH) -> dict[str: Any]:
     """Load settings config."""
@@ -27,9 +27,9 @@ def load_script(path: os.PathLike) -> list[ShrimpScript]:
 
 def main() -> None:
     config = load_config()
-    scripts = (load_script(p) for p in config["shrimpscripts"])
+    scripts = [load_script(p) for p in config["shrimpscripts"]]
     
     return
 
-if __name__ == "main":
+if __name__ == "__main__":
     main()
