@@ -56,6 +56,6 @@ class ShrimpScript(HTMLParser):
         """Handle the end of a tag."""
 
         # Append current tag to list of tags
-        if not self._bad_tag or tag != "li": self.tags.append(self._current_tag)
+        if not self._bad_tag or tag not in ["settings","li"]: self.tags.append(self._current_tag)
 
         return

@@ -7,8 +7,8 @@ class Settings():
 
     TAG = "settings"
 
-    timing: float
-    timeout: float
+    timing: int = 30
+    timeout: float = 1.5
     popup_type: Literal["window","reminder"] = "window"
     popup_location: Literal["center","upper-left","upper-right","lower-left","lower-right","default"] = "default"
     popup_background: str = "#000000"
