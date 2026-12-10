@@ -2,32 +2,25 @@ import os
 import json
 from typing import Any
 
-from utils.shrimpscript import ShrimpScript
+import utils.shrimpscript as shrimpscript
 
-CONFIG_PATH = r"src\config\settings.json"
-
-def load_config(path: os.PathLike = CONFIG_PATH) -> dict[str: Any]:
+def load_config(unshrimp_path: os.PathLike) -> dict[str: Any]:
     """Load settings config."""
 
-    # Get full path of path if path seems to be a relative path and load config
-    if not os.path.exists(path): path = os.path.join(os.path.abspath(os.getcwd()), path)
-    with open(path) as config:
-        return json.load(config)
+    # Load config to dictionary
+    config_path = os.path.join(unshrimp_path, r"src\config\settings.json")
+    with open(config_path) as config:
+        config_dict = json.load(config)
 
-def load_script(path: os.PathLike) -> list[ShrimpScript]:
-    """Load script to ShrimpScript"""
+    # Load shirmp paths to config dict
+    scripts_path = os.path.join(unshrimp_path, r"shrimpscripts")
+    config_dict["scripts"] = [p for p in os.listdir(scripts_path) if p.endswith(".shrimp")]
+
+    return config_dict
     
-    with open(path) as script:
-        script_string = script.read()
-
-    temp_parser = ShrimpScript()
-    temp_parser.feed(script_string)
-
-    return temp_parser
-
 def main() -> None:
-    config = load_config()
-    scripts = [load_script(p) for p in config["shrimpscripts"]]
+    config = load_config(os.path.abspath(os.getcwd()))
+    scripts = [shrimpscript.load(p) for p in config["shrimpscripts"]]
     
     return
 
