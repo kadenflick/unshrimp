@@ -1,4 +1,5 @@
 <settings
+    label="unshrimp-default"
     timing=30
     timeout=1.5
     popup_type="window"
