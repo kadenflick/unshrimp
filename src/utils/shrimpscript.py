@@ -27,9 +27,10 @@ class ShrimpParser(HTMLParser):
     def __init__(self, path: ShrimpScript):
         super().__init__()
 
-        self.shrimp_script: ShrimpScript
+        self.script: ShrimpScript
         self.path: os.PathLike = path
         self._current_tag: tags.Paragraph|tags.ShrimpList|tags.Bar
+        self._last_list_tag: tags.ShrimpList
         self._bad_tag: bool
 
         return
@@ -41,11 +42,15 @@ class ShrimpParser(HTMLParser):
         attr_dict = {i[0]: i[1] for i in attrs}
         self._bad_tag = False
         try:
-            if tag == "settings":
-                attr_dict["path"] = self.path
-                self.shrimp_script = ShrimpScript(attr_dict)
-            else:
-                self._current_tag = tags.make_tag(tag, attr_dict)
+            match tag:
+                case "settings":
+                    attr_dict["path"] = self.path
+                    self.shrimp_script = ShrimpScript(**attr_dict)
+                case "li":
+                    # use parent list tags, but overwrite any from list item
+                    self._current_tag = tags.make_tag(tag, attr_dict)
+                case _:
+                    self._current_tag = tags.make_tag(tag, attr_dict)
         except ValueError as e:
             self._bad_tag = True
             print(e)
@@ -57,11 +62,7 @@ class ShrimpParser(HTMLParser):
 
         # Set content attribute for the current tag
         if not self._bad_tag and len(data) > 0 and not data.isspace():
-            match self._current_tag.TAG:
-                case "list":
-                    self._current_tag.list_items.append(data)
-                case _:
-                    self._current_tag.content = data
+            self._current_tag.content = data
 
         return
 
@@ -83,4 +84,4 @@ def load(path: os.PathLike) -> ShrimpScript:
     shrimp_parser = ShrimpParser(path)
     shrimp_parser.feed(script_string)
 
-    return shrimp_parser.shrimp_script
+    return shrimp_parser.script

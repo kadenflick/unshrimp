@@ -39,13 +39,20 @@ class ShrimpList(Tag):
 
     TAG = "list"
 
-    list_items: list[str] = field(default_factory=list)
-    style: Literal["ordered","uordered"] = "unordered"
+    list_items: list[ListItem] = field(default_factory=list)
+    style: Literal["ordered","unordered"] = "unordered"
     bullet_char: str = "-"
     item_delay: int = 0.25
 
     def sendit(self):
         ...
+
+
+@dataclass
+class ListItem(Tag):
+    """Class for list item tags."""
+
+    TAG = "li"
 
 
 @dataclass
@@ -73,6 +80,7 @@ class Bar(Tag):
 TAGS = {
     "p": Paragraph,
     "list": ShrimpList,
+    "li": ListItem,
     "bar": Bar
 }
 
@@ -80,6 +88,6 @@ def make_tag(tag: str, attrs: dict[str, Any]) -> Paragraph|ShrimpList|Bar:
     """Make the appropriate tag object from the passed string."""
 
     if tag in TAGS.keys():
-        return TAGS[tag](attrs)
+        return TAGS[tag](**attrs)
     else:
         raise ValueError(f"Value '{tag}' is not a valid tag.")
