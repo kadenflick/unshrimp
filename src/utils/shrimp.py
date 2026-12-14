@@ -6,7 +6,7 @@ from typing import Any, Literal
 import utils.tags as tags
 
 @dataclass
-class ShrimpScript():
+class Shrimp():
     label: str
     path: os.PathLike
     content: list[tags.Paragraph|tags.ShrimpList|tags.Bar] = field(default_factory=list)
@@ -24,10 +24,10 @@ class ShrimpScript():
 class ShrimpParser(HTMLParser):
     """Parse .shrimp files into useful objects."""
 
-    def __init__(self, path: ShrimpScript):
+    def __init__(self, path: os.PathLike):
         super().__init__()
 
-        self.script: ShrimpScript
+        self.shrimp: Shrimp
         self.path: os.PathLike = path
         self._current_tag: tags.Paragraph|tags.ShrimpList|tags.Bar
         self._last_list_tag: tags.ShrimpList
@@ -40,12 +40,16 @@ class ShrimpParser(HTMLParser):
 
         # Create a new tag object of the appropriate type and load attributes
         attr_dict = {i[0]: i[1] for i in attrs}
+        if tag != "settings": attr_dict["tag"] = tag
         self._bad_tag = False
         try:
             match tag:
                 case "settings":
                     attr_dict["path"] = self.path
-                    self.shrimp_script = ShrimpScript(**attr_dict)
+                    self.shrimp = Shrimp(**attr_dict)
+                case "list":
+                    self._current_tag = tags.make_tag(tag, attr_dict)
+                    self._last_list_tag = self._current_tag
                 case "li":
                     # use parent list tags, but overwrite any from list item
                     self._current_tag = tags.make_tag(tag, attr_dict)
@@ -70,12 +74,18 @@ class ShrimpParser(HTMLParser):
         """Handle the end of a tag."""
 
         # Append current tag to list of tags
-        if not self._bad_tag and tag not in ["settings","li"]:
-            self.shrimp_script.content.append(self._current_tag)
+        if not self._bad_tag and tag != "settings":
+            match tag:
+                case "list":
+                    self.shrimp.content.append(self._last_list_tag)
+                case "li":
+                    self._last_list_tag.list_items.append(self._current_tag)
+                case _:
+                    self.shrimp.content.append(self._current_tag)
 
         return
 
-def load(path: os.PathLike) -> ShrimpScript:
+def load(path: os.PathLike) -> Shrimp:
     """Load a script from a .shrimp file."""
 
     with open(path) as script:
@@ -84,4 +94,4 @@ def load(path: os.PathLike) -> ShrimpScript:
     shrimp_parser = ShrimpParser(path)
     shrimp_parser.feed(script_string)
 
-    return shrimp_parser.script
+    return shrimp_parser.shrimp

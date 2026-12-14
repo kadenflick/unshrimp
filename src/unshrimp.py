@@ -2,7 +2,7 @@ import os
 import json
 from typing import Any
 
-import utils.shrimpscript as shrimpscript
+import utils.shrimp as shrimp
 
 def load_config(unshrimp_path: os.PathLike) -> dict[str: Any]:
     """Load settings config."""
@@ -20,7 +20,7 @@ def load_config(unshrimp_path: os.PathLike) -> dict[str: Any]:
     
 def main() -> None:
     config = load_config(os.path.abspath(os.getcwd()))
-    scripts = [shrimpscript.load(p) for p in config["scripts"]]
+    scripts = [shrimp.load(p) for p in config["scripts"]]
     
     return
 

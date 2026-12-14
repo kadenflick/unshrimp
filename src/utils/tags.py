@@ -5,15 +5,13 @@ from dataclasses import dataclass, field
 class Tag():
     """Base class for all tags except settings."""
 
-    TAG: str = "TAG"
-
+    tag: Literal["p","list","li","bar"] = None
     content: str = None
-    style: str = "normal"
     primary_color: str = "#ffffff"
     secondary_color: str = "#767676"
     font: str = ""
     position: Literal["left","right","center"] = "center"
-    pause: float = 0
+    delay: float = 0
     speed: Literal["slow","medium","fast","instant"] = "medium"
 
     def checkit(self) -> list[str]:
@@ -24,25 +22,8 @@ class Tag():
 class Paragraph(Tag):
     """Class for paragraph tags."""
 
-    TAG = "p"
-
     style: Literal["normal","highlight"] = "normal"
     highlight_color: str = "#f9f1a5"
-
-    def sendit(self):
-        ...
-
-
-@dataclass
-class ShrimpList(Tag):
-    """Class for list tags."""
-
-    TAG = "list"
-
-    list_items: list[ListItem] = field(default_factory=list)
-    style: Literal["ordered","unordered"] = "unordered"
-    bullet_char: str = "-"
-    item_delay: int = 0.25
 
     def sendit(self):
         ...
@@ -52,14 +33,28 @@ class ShrimpList(Tag):
 class ListItem(Tag):
     """Class for list item tags."""
 
-    TAG = "li"
+    style: Literal["single-color","punctuation-secondary"] = "punctuation-secondary"
+
+    def sendit(self):
+        ...
+
+
+@dataclass
+class ShrimpList(Tag):
+    """Class for list tags."""
+
+    list_items: list[ListItem] = field(default_factory=list)
+    style: Literal["ordered","unordered"] = "unordered"
+    bullet_char: str = "-"
+    item_delay: float = 0.25
+
+    def sendit(self):
+        ...
 
 
 @dataclass
 class Bar(Tag):
     """Class for progress bar tags."""
-
-    TAG = "bar"
 
     time: int = 20
     bar_length: Literal["short","medium","long"] = "medium"
