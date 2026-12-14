@@ -11,7 +11,7 @@ class Tag():
     secondary_color: str = "#767676"
     font: str = ""
     position: Literal["left","right","center"] = "center"
-    delay: float = 0
+    delay: str = "0"
     speed: Literal["slow","medium","fast","instant"] = "medium"
 
     def checkit(self) -> list[str]:
@@ -46,7 +46,7 @@ class ShrimpList(Tag):
     list_items: list[ListItem] = field(default_factory=list)
     style: Literal["ordered","unordered"] = "unordered"
     bullet_char: str = "-"
-    item_delay: float = 0.25
+    item_delay: str = "0.25"
 
     def sendit(self):
         ...
@@ -56,7 +56,7 @@ class ShrimpList(Tag):
 class Bar(Tag):
     """Class for progress bar tags."""
 
-    time: int = 20
+    time: str = "20"
     bar_length: Literal["short","medium","long"] = "medium"
     template: str = "|-|"
     progress_char: str = "^"

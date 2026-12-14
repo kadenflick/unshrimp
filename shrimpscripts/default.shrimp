@@ -1,13 +1,13 @@
 <settings
     label="unshrimp-default"
-    timing=30
-    timeout=1.5
+    timing="30"
+    timeout="1.5"
     popup_type="window"
 />
 
 <p style="highlight">Time to move, dude.</p>
 
-<p delay=1 speed="fast">
+<p delay="1" speed="fast">
     Get some posture reversals and wrist exercises in. It might be time to stand up, too.
     Also, have you done your PT yet today? Here's your list:
 </p>
@@ -20,8 +20,8 @@
     <li>Seated chin tucks against wall . (3 x 10)</li>
 </list>
 
-<p delay=1 style="highlight" speed="fast">Ready? Un-shrimp and move around a little while this loads.</p>
+<p delay="1" style="highlight" speed="fast">Ready? Un-shrimp and move around a little while this loads.</p>
 
-<bar time=20/>
+<bar time="20"/>
 
-<p delay=0.5 style="highlight">Alright, now you can continue. Take care of yourself.</p>
+<p delay="0.5" style="highlight">Alright, now you can continue. Take care of yourself.</p>
