@@ -46,6 +46,7 @@ class ShrimpList(Tag):
     list_items: list[ListItem] = field(default_factory=list)
     style: Literal["ordered","unordered"] = "unordered"
     bullet_char: str = "-"
+    speed: Literal["slow","medium","fast","instant"] = "instant"
     item_delay: str = "0.25"
 
     def sendit(self):

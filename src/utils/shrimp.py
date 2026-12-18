@@ -1,5 +1,5 @@
 import os
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, asdict
 from html.parser import HTMLParser
 from typing import Any, Literal
 
@@ -51,7 +51,14 @@ class ShrimpParser(HTMLParser):
                     self._current_tag = tags.make_tag(tag, attr_dict)
                     self._last_list_tag = self._current_tag
                 case "li":
-                    # use parent list tags, but overwrite any from list item
+                    # Use parent list tags, but overwrite any from list item tag
+                    parent_attrs = asdict(self._last_list_tag)
+                    drop_keys = ["list_items","style","bullet_char","item_delay"]
+
+                    if "delay" not in attr_dict.keys(): attr_dict["delay"] = parent_attrs["item_delay"]
+                    for k in parent_attrs.keys():
+                        if k not in drop_keys + list(attr_dict.keys()): attr_dict[k] = parent_attrs[k]
+
                     self._current_tag = tags.make_tag(tag, attr_dict)
                 case _:
                     self._current_tag = tags.make_tag(tag, attr_dict)
