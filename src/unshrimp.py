@@ -7,6 +7,8 @@ import utils.gui as gui
 def main() -> None:
     configs = config.load(os.path.abspath(os.getcwd()))
     scripts = [shrimp.load(p) for p in configs["scripts"]]
+
+    tank = gui.Tank()
     
     return
 

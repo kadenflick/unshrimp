@@ -1,7 +1,7 @@
 import tkinter as tk
 from tkinter import ttk
 
-class Settings(tk.Tk):
+class Tank(tk.Tk):
     """Persistent gui to manage application settings."""
 
     def __init__(self):
